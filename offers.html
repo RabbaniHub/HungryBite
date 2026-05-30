@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HungryBite | Exclusive Deals</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="offers.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white sticky-top py-3 main-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="brand-icon text-orange"><i class="fas fa-utensils"></i></span>
+                HUNGRY<span class="text-orange">BITE</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <div class="coin-balance me-3">
+                    <i class="fa-solid fa-coins text-warning"></i> <span>450 Coins</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-bg py-5">
+        <div class="container text-center text-white">
+            <h1 class="display-4 fw-bold">Hungry for <span class="text-orange">Savings?</span></h1>
+            <p class="opacity-75">Unlock premium deals and save big on every meal</p>
+        </div>
+    </div>
+
+    <div class="container negative-margin-top">
+        <div class="tab-scroller mb-5">
+            <div class="nav-pills-custom">
+                <button class="pill-btn active" onclick="filterDeals('all', this)">
+                    <i class="fa-solid fa-border-all"></i> All Offers
+                </button>
+                <button class="pill-btn" onclick="filterDeals('payment', this)">
+                    <i class="fa-solid fa-credit-card"></i> Payment
+                </button>
+                <button class="pill-btn" onclick="filterDeals('flat50', this)">
+                    <i class="fa-solid fa-bolt"></i> Flat 50%
+                </button>
+                <button class="pill-btn" onclick="filterDeals('bogo', this)">
+                    <i class="fa-solid fa-gift"></i> Buy 1 Get 1
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-4" id="dealsContainer">
+            
+            <div class="col-md-6 col-lg-4 deal-item" data-type="payment">
+                <div class="deal-card bank hdfc">
+                    <div class="glass-overlay"></div>
+                    <div class="card-top">
+                        <img src="https://img.icons8.com/color/48/visa.png" width="40">
+                        <span class="badge-glass">Verified</span>
+                    </div>
+                    <h3 class="fw-bold text-white">Flat ₹150 Off</h3>
+                    <p class="text-white-50 small">On HDFC Bank Cards. Min order ₹599</p>
+                    <div class="copy-box" onclick="copyCode('HDFC150', this)">
+                        <span class="code">HDFC150</span>
+                        <span class="copy-text">TAP TO COPY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 deal-item" data-type="flat50">
+                <div class="deal-card promo flat-50">
+                    <div class="card-top">
+                        <span class="hot-label"><i class="fa-solid fa-fire"></i> TRENDING</span>
+                    </div>
+                    <div class="text-center py-3">
+                        <h2 class="display-5 fw-black text-danger mb-0">50% OFF</h2>
+                        <p class="fw-bold text-muted">UP TO ₹120</p>
+                    </div>
+                    <p class="text-muted small text-center">Valid on all Biryani & Desserts</p>
+                    <div class="copy-box dark" onclick="copyCode('BITE50', this)">
+                        <span class="code">BITE50</span>
+                        <span class="copy-text">TAP TO COPY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 deal-item" data-type="bogo">
+                <div class="deal-card bogo">
+                    <div class="bogo-floating-icon"><i class="fa-solid fa-pizza-slice"></i></div>
+                    <h4 class="fw-bold">Buy 1 Get 1 Free</h4>
+                    <p class="text-muted small">Applicable on any Medium/Large Pizza</p>
+                    <div class="copy-box bogo-btn" onclick="copyCode('BOGOPIZZA', this)">
+                        <span class="code">BOGOPIZZA</span>
+                        <span class="copy-text">TAP TO COPY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 deal-item" data-type="payment">
+                <div class="deal-card bank amazon">
+                    <div class="glass-overlay"></div>
+                    <div class="card-top">
+                        <i class="fa-brands fa-amazon text-warning fa-2x"></i>
+                    </div>
+                    <h3 class="fw-bold text-white">₹100 Cashback</h3>
+                    <p class="text-white-50 small">Pay via Amazon Pay. Min order ₹300</p>
+                    <div class="copy-box" onclick="copyCode('AMZPAY', this)">
+                        <span class="code">AMZPAY</span>
+                        <span class="copy-text">TAP TO COPY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 deal-item" data-type="flat50">
+                <div class="deal-card promo flat-50">
+                    <h2 class="display-5 fw-black text-danger mb-0">50% OFF</h2>
+                    <p class="fw-bold text-muted">FIRST ORDER</p>
+                    <p class="text-muted small text-center">Welcome to the family! Save up to ₹150</p>
+                    <div class="copy-box dark" onclick="copyCode('WELCOME', this)">
+                        <span class="code">WELCOME</span>
+                        <span class="copy-text">TAP TO COPY</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="offers.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+:root {
+    --orange: #FF6B35;
+    --dark: #2D3436;
+    --bg: #F8F9FA;
+}
+
+body { background-color: var(--bg); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+/* Navbar & Hero */
+.text-orange { color: var(--orange); }
+.hero-bg {
+    background: linear-gradient(135deg, #ef982ef4 0%, #2155a4 100%);
+    padding-bottom: 100px;
+    border-radius: 0 0 50px 50px;
+}
+.highlight { color: var(--orange); position: relative; }
+.negative-margin-top { margin-top: -60px; }
+
+/* Filter Tabs */
+.tab-scroller {
+    display: flex; justify-content: center;
+}
+.nav-pills-custom {
+    background: white;
+    padding: 10px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex; gap: 10px;
+}
+.pill-btn {
+    border: none; background: transparent;
+    padding: 12px 25px; border-radius: 40px;
+    font-weight: 600; color: #666; transition: 0.3s;
+    white-space: nowrap;
+}
+.pill-btn i { margin-right: 8px; }
+.pill-btn.active { background: var(--orange); color: white; box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3); }
+
+/* Deal Cards */
+.deal-card {
+    background: white; border-radius: 25px;
+    padding: 30px; position: relative;
+    height: 100%; border: 1px solid #eee;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.deal-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+/* Bank Card Variations */
+.bank.hdfc { background: linear-gradient(135deg, #1e3799 0%, #0984e3 100%); border: none; }
+.bank.amazon { background: linear-gradient(135deg, #232f3e 0%, #485563 100%); border: none; }
+
+/* Copy Box Button */
+.copy-box {
+    margin-top: 20px; padding: 12px;
+    border: 1px dashed rgba(255,255,255,0.5);
+    border-radius: 15px; display: flex;
+    justify-content: space-between; align-items: center;
+    cursor: pointer; transition: 0.3s;
+}
+.copy-box:hover { background: rgba(255,255,255,0.1); }
+.copy-box.dark { background: #f1f1f1; border-color: #ddd; color: #333; }
+.copy-box.dark:hover { background: #e8e8e8; }
+.code { font-weight: 800; letter-spacing: 1px; }
+.copy-text { font-size: 10px; font-weight: bold; opacity: 0.7; }
+
+/* Labels & Badges */
+.badge-glass {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 10px; color: white; backdrop-filter: blur(5px);
+}
+.hot-label { background: #ff4d4d; color: white; padding: 5px 12px; border-radius: 10px; font-size: 10px; font-weight: bold; }
+.bogo-floating-icon { font-size: 3rem; color: #27ae60; opacity: 0.2; position: absolute; right: 20px; top: 20px; }
+
+/* Filtering Animation */
+.deal-item { transition: all 0.5s ease; }

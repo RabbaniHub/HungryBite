@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center | HungryBite Support</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="help.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-light bg-white shadow-sm py-3 sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="./page.html">
+               <span class="text-orange"><i class="fas fa-utensils me-2"></i></span>HUNGRY<span class="text-orange">Bite</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="me-3 d-none d-md-block text-muted">Need urgent help?</span>
+                <a href="contact.html" class="btn btn-outline-secondary rounded-pill px-4" target="_blank">Chat with Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="help-hero text-center text-white py-5">
+        <div class="container py-4">
+            <h1 class="fw-bold mb-3">Hi! How can we help?</h1>
+            <div class="search-wrapper mx-auto" style="max-width: 600px;">
+                <input type="text" id="helpSearch" class="form-control help-search-input" placeholder="Search for articles (e.g. refund, delivery time)...">
+                <i class="fas fa-search search-icon-help"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="help-card p-4 h-100 shadow-sm">
+                    <div class="help-icon-box mb-3 bg-soft-orange">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h5 class="fw-bold">Order Issues</h5>
+                    <ul class="list-unstyled article-links">
+                        <li><a href="javascript:void(0)" onclick="showArticle('refund')">How do I get a refund?</a></li>
+                        <li><a href="javascript:void(0)" onclick="showArticle('delay')">My order is delayed</a></li>
+                        <li><a href="javascript:void(0)" onclick="showArticle('missing')">Items missing from my order</a></li>
+                        <li><a href="javascript:void(0)" onclick="showArticle('refund')">Cancel my current order</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="help-card p-4 h-100 shadow-sm">
+                    <div class="help-icon-box mb-3 bg-soft-blue">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h5 class="fw-bold">Payments & Offers</h5>
+                   <ul class="list-unstyled article-links">
+                        <li><a href="javascript:void(0)" onclick="showArticle('payment_failed')">Payment failed but money deducted</a></li>
+                        <li><a href="javascript:void(0)" onclick="showArticle('coupon')">How to apply a coupon?</a></li>
+                        <li><a href="javascript:void(0)" onclick="showArticle('payment_failed')">HungryBite Wallet balance</a></li>
+                        <li><a href="javascript:void(0)" onclick="showArticle('payment_failed')">Available payment methods</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="help-card p-4 h-100 shadow-sm">
+                    <div class="help-icon-box mb-3 bg-soft-green">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <h5 class="fw-bold">Account Settings</h5>
+                    <ul class="list-unstyled article-links">
+                        <li><a href="javascript:void(0)" onclick="showArticle('address')">Change my delivery address</a></li>
+                        <li><a href="javascript:void(0)" onclick="showArticle('security')">Deactivate my account</a></li>
+                        <li><a href="javascript:void(0)" onclick="showArticle('address')">Edit phone number or email</a></li>
+                        <li><a href="javascript:void(0)" onclick="showArticle('security')">Privacy and data security</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="articleDisplay" class="mt-5 p-5 bg-light rounded-4 d-none">
+            <button class="btn btn-sm btn-outline-secondary mb-3" onclick="hideArticle()"><i class="fa-solid fa-arrow-left me-2"></i>Back to Help</button>
+            <div id="articleContent"></div>
+        </div>
+    </div>
+
+    <script src="help.js"></script>
+</body>
+</html>

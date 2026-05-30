@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HungryBite | Delivery Partner</title>
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --hb-orange: #fd8802;
+            --bg-dark: #184f6fb9;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            margin: 0;
+            display: flex;
+        }
+
+        /* Sidebar - Flexbox layout to push logout to bottom */
+        #sidebar {
+            min-width: 260px;
+            max-width: 260px;
+            background: #0a2d41; /* Slightly darker than main bg */
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 30px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--hb-orange);
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .nav-links-container {
+            flex-grow: 1;
+            margin-top: 20px;
+        }
+
+        .nav-link-custom {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: #fff;
+            background: linear-gradient(90deg, rgba(253, 136, 2, 0.2) 0%, transparent 100%);
+            border-left: 4px solid var(--hb-orange);
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid var(--glass);
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 12px;
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid #dc3545;
+            color: #ff6b6b;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-logout:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Main Content */
+        #content { margin-left: 260px; width: 100%; padding: 25px; }
+
+        .top-stats-bar {
+            background: var(--glass);
+            padding: 15px 25px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border: 1px solid var(--glass-border);
+        }
+
+        #live-clock { font-family: 'Orbitron', sans-serif; color: var(--hb-orange); font-size: 1.4rem; margin: 0; }
+
+        /* Delivery Cards */
+        .delivery-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .status-online { color: #00ff88; font-weight: bold; }
+        
+        .map-placeholder {
+            height: 200px;
+            background: #102a3a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #444;
+            margin-top: 15px;
+        }
+
+        .btn-action {
+            background: var(--hb-orange);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 992px) {
+            #sidebar { display: none; }
+            #content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div>
+            <div class="sidebar-header">HB<span>.</span>RIDER</div>
+            <div class="nav-links-container">
+                <a class="nav-link-custom active"><i class="fas fa-route me-3"></i> Current Task</a>
+                <a class="nav-link-custom"><i class="fas fa-wallet me-3"></i> My Earnings</a>
+                <a class="nav-link-custom"><i class="fas fa-history me-3"></i> Trip History</a>
+                <a class="nav-link-custom"><i class="fas fa-user-circle me-3"></i> Profile</a>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="dashboards.html" class="btn-logout">
+                <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div id="content">
+        <div class="top-stats-bar">
+            <div>
+                <h5 class="mb-0 fw-bold">Rider ID: #HB-77</h5>
+                <small class="status-online"><i class="fas fa-circle me-1 small"></i> Online & Active</small>
+            </div>
+            <div class="text-end">
+                <p id="live-clock">00:00:00</p>
+                <small class="text-muted" id="live-date">Loading...</small>
+            </div>
+        </div>
+
+        <!-- Dashboard Widgets -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="delivery-card text-center">
+                    <small class="text-muted">Today's Pay</small>
+                    <h4 class="mb-0" style="color: var(--hb-orange);">₹450</h4>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="delivery-card text-center">
+                    <small class="text-muted">Orders</small>
+                    <h4 class="mb-0">08</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Delivery Task -->
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="delivery-card border-start border-4 border-warning">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">NEW REQUEST</span>
+                            <h5 class="mb-1">Pick up: Guntur Spice Palace</h5>
+                            <p class="small text-muted mb-3"><i class="fas fa-map-marker-alt me-2"></i> Arundelpet, 2nd Line</p>
+                        </div>
+                        <div class="text-end">
+                            <h6 class="mb-0">₹45.00</h6>
+                            <small class="text-muted">Est. Trip Pay</small>
+                        </div>
+                    </div>
+                    
+                    <div class="map-placeholder">
+                        <p class="text-muted"><i class="fas fa-map me-2"></i> Map View (Integration Ready)</p>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <button class="btn btn-outline-light w-100 py-2">Decline</button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn-action">Accept Task</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incentives/Performance -->
+            <div class="col-lg-5">
+                <div class="delivery-card">
+                    <h5>Daily Target</h5>
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Progress (8/12 Orders)</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-warning" style="width: 65%"></div>
+                        </div>
+                        <p class="small text-muted mt-2">Complete 4 more orders to get ₹100 bonus!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').innerText = now.toLocaleTimeString('en-US', { hour12: false });
+            document.getElementById('live-date').innerText = now.toLocaleDateString('en-US', { 
+                weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' 
+            });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

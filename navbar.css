@@ -1,0 +1,151 @@
+:root {
+    --primary: #FF6B35;
+    --secondary: #2D3436;
+    --gray: #636E72;
+}
+
+/* 1. Navbar Sticky & Pattern Background */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    background-color: white;
+}
+
+.navbar::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 5c-1.1 0-2 .9-2 2v2H9c-1.1 0-2 .9-2 2v2h2v-2h4v12h2V7h2V5h-2zm25 2c-1.1 0-2 .9-2 2v2h-4c-1.1 0-2 .9-2 2v2h2v-2h4v12h2V9h2V7h-2zM10 35c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v2h2v-2h4v12h2V37h2V35h-2zm30 0c-1.1 0-2 .9-2 2v2h-4c-1.1 0-2 .9-2 2v2h2v-2h4v12h2V37h2V35h-2z' fill='%23FF6B35'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+/* 2. Centered Search Bar */
+.nav-search-input {
+    border-radius: 50px;
+    padding-left: 20px;
+    padding-right: 40px;
+    height: 46px;
+    background-color: #f8f9fa;
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.nav-search-input:focus {
+    border-color: var(--primary);
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.1);
+}
+
+.nav-search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* 3. Menu Links & Gaps */
+.nav-menu-links {
+    gap: 2.2rem;
+}
+
+.nav-menu-link {
+    text-decoration: none;
+    color: var(--secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.nav-menu-link i {
+    font-size: 1.1rem;
+    color: var(--gray);
+}
+
+.nav-menu-link:hover, .nav-menu-link:hover i {
+    color: var(--primary);
+}
+
+/* 4. Orange Labels & Form */
+.orange-label {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.cart-badge {
+    top: 2px !important;
+    left: 12px !important;
+    font-size: 0.65rem;
+}
+
+/* 5. Logo Styling */
+.navbar-brand span {
+    color: var(--primary);
+    font-weight: 800;
+}
+/* Header css */
+/* 1. Bar Height and Theme Background */
+.secondary-nav {
+    height: 90px; /* Increased height as requested */
+    background-color: #ffffff;
+    border-bottom: 1px solid #f2f2f2;
+    position:static;
+    top: 80px; /* Adjust this to sit exactly under your main navbar */
+    z-index: 998;
+}
+
+/* 2. Flex Container for Horizontal Alignment */
+.nav-links-container {
+    display: flex;
+    flex-direction: row;      /* Forces Horizontal */
+    align-items: center;
+    justify-content: center;
+    gap: 80px;                /* Large, distinct gap between items */
+}
+
+/* 3. Link Styling */
+.nav-item {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;                /* Gap between icon and text */
+    color: #3d4152;           /* Dark slate gray */
+    font-weight: 700;         /* Bold like your brand font */
+    font-size: 1.1rem;        /* Slightly larger font */
+    padding: 12px 20px;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 4. Icon Styling */
+.nav-item i {
+    font-size: 1.3rem;
+    color: #FF6B35;           /* Matches HungryBite Brand Orange */
+}
+
+/* 5. Hover Effects */
+.nav-item:hover {
+    background-color: #fff5f0; /* Soft orange tint */
+    color: #FF6B35;
+    transform: scale(1.05);   /* Slight grow effect */
+}
+
+.nav-item:hover i {
+    transform: rotate(-10deg);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 992px) {
+    .nav-links-container {
+        gap: 30px;
+    }
+    .secondary-nav {
+        height: 70px;
+    }
+}

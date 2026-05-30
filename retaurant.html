@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HungryBite | Final Integrated Suite</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-orange: #ff7a00; --bg: #f8fafb; }
+        body { font-family: 'Outfit', sans-serif; background: var(--bg); color: #1a1a1a; overflow-x: hidden; }
+
+        /* Navigation */
+        .navbar { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #eee; z-index: 1000; }
+        .navbar-brand { font-weight: 800; color: var(--primary-orange); }
+
+        /* Card & UI Components */
+        .food-card { background: white; border-radius: 25px; border: 1px solid #eee; transition: 0.3s; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+        .food-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.06); }
+        .food-img { width: 100%; height: 160px; object-fit: cover; }
+        
+        .nutrition-tag { font-size: 0.7rem; background: #fff5eb; padding: 10px; border-radius: 12px; margin: 10px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; border: 1px solid #ffe8d6; }
+
+        /* The Quantity Controller */
+        .qty-box { display: flex; align-items: center; background: #f1f3f5; border-radius: 12px; padding: 5px; margin-bottom: 15px; }
+        .qty-btn { background: white; border: none; width: 32px; height: 32px; border-radius: 8px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+        .qty-btn:hover { background: var(--primary-orange); color: white; }
+        .qty-num { flex-grow: 1; text-align: center; font-weight: 800; font-size: 1rem; }
+
+        /* Cart Sidebar */
+        .cart-sidebar { position: fixed; right: -400px; top: 0; width: 380px; height: 100vh; background: white; z-index: 2000; transition: 0.5s cubic-bezier(0.85, 0, 0.15, 1); padding: 30px; display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0,0,0,0.1); }
+        .cart-sidebar.open { right: 0; }
+        .cart-list { flex-grow: 1; overflow-y: auto; margin: 20px 0; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #f8f9fa; }
+
+        /* Buttons */
+        .btn-hb { border-radius: 12px; font-weight: 700; border: none; transition: 0.3s; padding: 10px; }
+        .btn-add-to-cart { background: #eee; color: #333; width: 100%; margin-bottom: 8px; }
+        .btn-add-to-cart:hover { background: #e2e2e2; }
+        .btn-order-now { background: var(--primary-orange); color: white; width: 100%; }
+        .btn-order-now:hover { background: #e66e00; box-shadow: 0 5px 15px rgba(255,122,0,0.3); }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; z-index: 1500; backdrop-filter: blur(4px); }
+        .overlay.show { display: block; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar sticky-top">
+        <div class="container d-flex justify-content-between">
+            <a class="navbar-brand" href="#">HUNGRYBITE</a>
+            <button class="btn btn-dark rounded-pill px-4" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag me-2"></i> <span id="cart-counter">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4 class="fw-800 mb-0">Order Summary</h4>
+            <i class="fas fa-times fs-4" style="cursor:pointer" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-list" id="cart-list-ui">
+            <div class="text-center mt-5 text-muted">No items selected</div>
+        </div>
+        <div class="pt-3 border-top">
+            <div class="d-flex justify-content-between h5 fw-800 mb-3">
+                <span>Grand Total:</span>
+                <span id="cart-total-price" style="color: var(--primary-orange)">₹0</span>
+            </div>
+            <button class="btn btn-order-now py-3 rounded-4" onclick="processPayment()">CONFIRM ORDER</button>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <h4 class="fw-800 mb-4">20 Premium Restaurants Near You</h4>
+        <div class="row g-4" id="menu-grid"></div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-5 rounded-5 border-0 shadow-lg">
+                <i class="fas fa-check-circle text-success mb-3" style="font-size: 5rem;"></i>
+                <h2 class="fw-800">Payment Successful!</h2>
+                <p class="text-muted">Your order has been sent to the live kitchen.</p>
+                <button class="btn btn-dark rounded-pill mt-3 px-5" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Full 20 Items Dataset
+        const menuItems = [
+            { id: 1, name: "Margherita Supreme", res: "BogoPizza", price: 399, p: "22g", c: "90g", f: "25g", img: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=500" },
+            { id: 2, name: "Spicy Wings", res: "Grill Theory", price: 299, p: "35g", c: "12g", f: "28g", img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400" },
+            { id: 3, name: "Salmon Sushi", res: "Sushi Hub", price: 850, p: "28g", c: "5g", f: "12g", img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=500" },
+            { id: 4, name: "Butter Chicken", res: "Spice Villa", price: 480, p: "38g", c: "15g", f: "45g", img: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=500" },
+            { id: 5, name: "Alfredo Pasta", res: "Pasta Palace", price: 420, p: "15g", c: "70g", f: "22g", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400" },
+            { id: 6, name: "Classic Taco", res: "Taco Town", price: 180, p: "12g", c: "30g", f: "15g", img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400" },
+            { id: 7, name: "Beef Burger", res: "Burger Bay", price: 450, p: "40g", c: "45g", f: "30g", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" },
+            { id: 8, name: "Mutton Biryani", res: "Biryani Box", price: 550, p: "45g", c: "110g", f: "35g", img: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=400" },
+            { id: 9, name: "Veg Dim Sum", res: "Dim Sum Day", price: 290, p: "8g", c: "40g", f: "2g", img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400" },
+            { id: 10, name: "Ribeye Steak", res: "Steak Studio", price: 1200, p: "65g", c: "0g", f: "55g", img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400" },
+            { id: 11, name: "Lamb Seekh", res: "Kebab Korner", price: 520, p: "48g", c: "5g", f: "32g", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400" },
+            { id: 12, name: "Hakka Noodles", res: "Noodle Nest", price: 260, p: "10g", c: "85g", f: "18g", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400" },
+            { id: 13, name: "Hot Miso", res: "Soup Station", price: 180, p: "8g", c: "12g", f: "4g", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400" },
+            { id: 14, name: "Choco Lava", res: "Dessert Den", price: 190, p: "5g", c: "55g", f: "22g", img: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=400" },
+            { id: 15, name: "Avocado Toast", res: "Brunch Bar", price: 320, p: "12g", c: "25g", f: "18g", img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400" },
+            { id: 16, name: "Grilled Seabass", res: "Ocean Grill", price: 890, p: "50g", c: "0g", f: "12g", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400" },
+            { id: 17, name: "Belgian Waffle", res: "Waffle World", price: 220, p: "6g", c: "60g", f: "15g", img: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=400" },
+            { id: 18, name: "Mixed Fruit", res: "Juice Junction", price: 150, p: "2g", c: "35g", f: "0g", img: "https://images.unsplash.com/photo-1622597467827-43c0531b7e27?w=400" },
+            { id: 19, name: "Paneer Maharaja", res: "Curry King", price: 380, p: "22g", c: "15g", f: "30g", img: "https://images.unsplash.com/photo-1567184109411-47a7a3946d15?w=400" },
+            { id: 20, name: "Veggie Salad", res: "Green Leaf", price: 210, p: "8g", c: "15g", f: "5g", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400" }
+        ];
+
+        let cart = [];
+        const itemQuantityState = {}; // Stores local card qty
+
+        function init() {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = menuItems.map(item => {
+                itemQuantityState[item.id] = 1;
+                return `
+                <div class="col-lg-3 col-md-6">
+                    <div class="food-card p-3">
+                        <img src="${item.img}" class="food-img rounded-4 mb-3">
+                        <h6 class="fw-bold mb-0">${item.name}</h6>
+                        <small class="text-muted d-block mb-2">${item.res}</small>
+                        <div class="nutrition-tag">
+                            <span><b>P:</b> ${item.p}</span><span><b>C:</b> ${item.c}</span>
+                            <span><b>F:</b> ${item.f}</span><span><b>Cal:</b> 420</span>
+                        </div>
+                        <span class="h5 fw-800 d-block mb-3">₹${item.price}</span>
+                        
+                        <div class="qty-box">
+                            <button class="qty-btn" onclick="modifyLocalQty(${item.id}, -1)">-</button>
+                            <div class="qty-num" id="card-qty-${item.id}">1</div>
+                            <button class="qty-btn" onclick="modifyLocalQty(${item.id}, 1)">+</button>
+                        </div>
+
+                        <button class="btn-hb btn-add-to-cart" onclick="actionAddToCart(${item.id})">Add to Cart</button>
+                        <button class="btn-hb btn-order-now" onclick="actionOrderNow(${item.id})">Order Now</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Logic 1: Price x Quantity Local State
+        function modifyLocalQty(id, change) {
+            itemQuantityState[id] = Math.max(1, itemQuantityState[id] + change);
+            document.getElementById(`card-qty-${id}`).innerText = itemQuantityState[id];
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('show');
+        }
+
+        // Logic 2: Add to Cart (Sidebar Integration)
+        function actionAddToCart(id) {
+            const item = menuItems.find(m => m.id === id);
+            const qtyToAdd = itemQuantityState[id];
+            const existing = cart.find(c => c.id === id);
+            
+            if(existing) existing.qty += qtyToAdd;
+            else cart.push({...item, qty: qtyToAdd});
+            
+            updateCartUI();
+            if(!document.getElementById('cart-sidebar').classList.contains('open')) toggleCart();
+        }
+
+        // Logic 3: Order Now (Instant Checkout bypass)
+        function actionOrderNow(id) {
+            cart = []; // Clears cart for single-item instant order
+            actionAddToCart(id);
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-list-ui');
+            const totalDisplay = document.getElementById('cart-total-price');
+            const badge = document.getElementById('cart-counter');
+            
+            if(cart.length === 0) {
+                list.innerHTML = '<div class="text-center mt-5 text-muted">No items selected</div>';
+                totalDisplay.innerText = "₹0"; badge.innerText = "0"; return;
+            }
+
+            let grandTotal = 0, totalQty = 0;
+            list.innerHTML = cart.map(item => {
+                grandTotal += (item.price * item.qty);
+                totalQty += item.qty;
+                return `
+                <div class="cart-item">
+                    <div><b>${item.name}</b><br><small>₹${item.price} x ${item.qty}</small></div>
+                    <div class="fw-800">₹${item.price * item.qty}</div>
+                </div>`;
+            }).join('');
+            
+            totalDisplay.innerText = `₹${grandTotal.toLocaleString()}`;
+            badge.innerText = totalQty;
+        }
+
+        function processPayment() {
+            if(cart.length === 0) return;
+            new bootstrap.Modal(document.getElementById('successModal')).show();
+            cart = []; updateCartUI(); toggleCart();
+        }
+
+        init();
+    </script>
+</body>
+</html>

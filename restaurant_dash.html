@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HungryBite | Restaurant Manager</title>
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --hb-orange: #fd8802;
+            --hb-gradient: linear-gradient(135deg, #fd8802 0%, #ffffff 100%);
+            --bg-dark: #184f6fb9;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            margin: 0;
+            display: flex;
+        }
+
+        /* Sidebar */
+        #sidebar {
+            min-width: 260px;
+            max-width: 260px;
+            background: #0a2d41;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 30px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--hb-orange);
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .nav-links-container { flex-grow: 1; margin-top: 20px; }
+
+        .nav-link-custom {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: #fff;
+            background: linear-gradient(90deg, rgba(253, 136, 2, 0.2) 0%, transparent 100%);
+            border-left: 4px solid var(--hb-orange);
+        }
+
+        .sidebar-footer { padding: 20px; border-top: 1px solid var(--glass); }
+
+        .btn-logout {
+            width: 100%; padding: 12px;
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid #dc3545;
+            color: #ff6b6b;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+        }
+
+        /* Content Area */
+        #content { margin-left: 260px; width: 100%; padding: 30px; }
+
+        /* Section Visibility Toggle */
+        .content-section { display: none; }
+        .content-section.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .top-stats-bar {
+            background: var(--glass);
+            padding: 15px 25px;
+            border-radius: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 30px; border: 1px solid var(--glass-border);
+        }
+
+        #live-clock { font-family: 'Orbitron', sans-serif; color: var(--hb-orange); font-size: 1.4rem; margin: 0; }
+
+        .status-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 20px; transition: 0.3s;
+        }
+
+        .orange-text { color: var(--hb-orange); }
+
+        .order-row {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px; margin-bottom: 10px; padding: 15px; border-left: 5px solid #444;
+        }
+        .order-new { border-left-color: var(--hb-orange); background: rgba(253, 136, 2, 0.05); }
+        .order-cooking { border-left-color: #ffc107; }
+
+        .btn-hb { background: var(--hb-orange); color: white; border-radius: 8px; border: none; padding: 5px 15px; font-weight: 600; }
+
+        @media (max-width: 992px) { #sidebar { display: none; } #content { margin-left: 0; } }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div>
+            <div class="sidebar-header">HB<span>.</span>KITCHEN</div>
+            <div class="nav-links-container">
+                <a class="nav-link-custom active" onclick="showSection('live-orders', this)"><i class="fas fa-fire me-3"></i> Live Orders</a>
+                <a class="nav-link-custom" onclick="showSection('menu-editor', this)"><i class="fas fa-book-open me-3"></i> Menu Editor</a>
+                <a class="nav-link-custom" onclick="showSection('sales', this)"><i class="fas fa-chart-bar me-3"></i> Daily Sales</a>
+                <a class="nav-link-custom" onclick="showSection('reviews', this)"><i class="fas fa-star me-3"></i> Reviews</a>
+                <a class="nav-link-custom" onclick="showSection('settings', this)"><i class="fas fa-cog me-3"></i> Shop Settings</a>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <a href="dashboards.html" class="btn-logout"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="content">
+        <!-- Top Bar -->
+        <div class="top-stats-bar">
+            <div>
+                <h4 class="mb-0 fw-bold">Guntur Spice Kitchen <span class="badge bg-success ms-2 fs-6">OPEN</span></h4>
+                <small class="text-muted" id="live-date">Loading...</small>
+            </div>
+            <div class="text-end">
+                <p id="live-clock">00:00:00</p>
+                <div class="progress" style="height: 5px; width: 100px;">
+                    <div class="progress-bar bg-warning" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Live Orders -->
+        <div id="live-orders" class="content-section active">
+            <div class="row g-4 mb-4">
+                <div class="col-md-3"><div class="status-card"><small class="text-muted">Today's Payout</small><h3 class="orange-text">₹8,420</h3></div></div>
+                <div class="col-md-3"><div class="status-card"><small class="text-muted">New Orders</small><h3 class="text-white">04</h3></div></div>
+                <div class="col-md-3"><div class="status-card"><small class="text-muted">In Preparation</small><h3 class="text-warning">07</h3></div></div>
+                <div class="col-md-3"><div class="status-card"><small class="text-muted">Completed Today</small><h3 class="text-success">42</h3></div></div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="status-card">
+                        <h5 class="mb-4">Live Kitchen Queue</h5>
+                        <div class="order-row order-new d-flex justify-content-between align-items-center">
+                            <div><span class="badge bg-danger mb-2">URGENT</span><h6>Order #HB-9912</h6><p class="small text-muted mb-0">1x Special Biryani, 2x Coke Zero</p></div>
+                            <button class="btn btn-hb">Accept Order</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="status-card">
+                        <h5>Quick Inventory</h5>
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between mb-3 border-bottom border-secondary pb-2">
+                                <span>Chicken Biryani</span>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Menu Editor -->
+        <div id="menu-editor" class="content-section">
+            <h4 class="mb-4">Menu Editor</h4>
+            <div class="status-card">
+                <p class="text-muted">Manage your restaurant categories and food items here.</p>
+                <button class="btn btn-hb"><i class="fas fa-plus me-2"></i> Add New Item</button>
+            </div>
+        </div>
+
+        <!-- Section: Daily Sales -->
+        <div id="sales" class="content-section">
+            <h4 class="mb-4">Daily Sales Analytics</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="status-card">
+                        <h6>Total Revenue Today</h6>
+                        <h2 class="orange-text">₹12,500.00</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Reviews -->
+        <div id="reviews" class="content-section">
+            <h4 class="mb-4">Customer Reviews</h4>
+            <div class="status-card">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="text-warning me-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <span class="small">"Best Biryani in Guntur!" - Ramesh K.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Settings -->
+        <div id="settings" class="content-section">
+            <h4 class="mb-4">Shop Settings</h4>
+            <div class="status-card">
+                <div class="mb-3">
+                    <label class="form-label">Restaurant Name</label>
+                    <input type="text" class="form-control bg-dark text-white border-secondary" value="Guntur Spice Kitchen">
+                </div>
+                <button class="btn btn-hb">Save Settings</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showSection(sectionId, element) {
+            document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link-custom').forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').innerText = now.toLocaleTimeString('en-US', { hour12: false });
+            document.getElementById('live-date').innerText = now.toLocaleDateString('en-US', { 
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' 
+            });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

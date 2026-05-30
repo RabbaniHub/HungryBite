@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HungryBite | Categories & Nutrition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --hb-orange: #fd8802;
+            --hb-blue: #1a73e8;
+            --text-main: #202124;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        /* Nav Bar - Matching Screenshot (674).jpg */
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .navbar-brand { font-weight: 700; color: var(--hb-orange); font-size: 1.5rem; }
+        .nav-link { color: #5f6368; font-weight: 500; margin: 0 10px; }
+        .coin-balance { background: #fff8e1; color: #f9a825; padding: 5px 15px; border-radius: 20px; font-weight: 600; }
+
+        /* Hero Section Gradient */
+        .hero-bg {
+            background: linear-gradient(90deg, #e67e22 0%, #2980b9 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+        }
+
+        /* Category Pill Buttons */
+        .cat-pill {
+            background: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            margin: 5px;
+            color: #5f6368;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .cat-pill.active, .cat-pill:hover {
+            background: var(--hb-orange);
+            color: white;
+        }
+
+        /* Food Card Styling */
+        .food-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+        }
+        .food-card:hover { transform: translateY(-5px); }
+        .food-img { width: 100%; height: 180px; object-fit: cover; }
+        
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            background: #f1f3f4;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .nutri-val { font-size: 0.7rem; font-weight: 700; display: block; color: var(--hb-orange); }
+        .nutri-label { font-size: 0.6rem; color: #70757a; text-transform: uppercase; }
+
+        #items-grid { margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-utensils me-2"></i>HUNGRYBITE</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-bg">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Explore <span style="color: #fff;">Flavor</span></h1>
+            <p class="lead opacity-75">Discover the nutritional balance in every bite</p>
+            
+            <div class="mt-5 d-flex flex-wrap justify-content-center">
+                <button class="cat-pill active" onclick="loadCategory('Biryani', this)">Biryani</button>
+                <button class="cat-pill" onclick="loadCategory('Burgers', this)">Burgers</button>
+                <button class="cat-pill" onclick="loadCategory('Pizza', this)">Pizza</button>
+                <button class="cat-pill" onclick="loadCategory('Healthy', this)">Healthy Salads</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Content -->
+    <div class="container pb-5">
+        <div class="row g-4" id="items-grid">
+            <!-- Data injected here via JS -->
+        </div>
+    </div>
+
+<script>
+    const foodData = {
+        'Biryani': [
+            { name: 'Chicken Dum Biryani', cal: 450, p: '25g', c: '55g', f: '18g', img: 'https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?w=400' },
+            { name: 'Hyderabadi Mutton Biryani', cal: 580, p: '32g', c: '60g', f: '24g', img: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400' },
+            { name: 'Egg Keema Biryani', cal: 390, p: '18g', c: '50g', f: '14g', img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400' },
+            { name: 'Paneer Tikka Biryani', cal: 420, p: '20g', c: '52g', f: '16g', img: 'https://images.unsplash.com/photo-1645177623570-ad2c57595224?w=400' },
+            { name: 'Veg Pulao Special', cal: 320, p: '10g', c: '58g', f: '8g', img: 'https://images.unsplash.com/photo-1603912627214-935a4f57c91d?w=400' },
+            { name: 'Kolkata Chicken Biryani', cal: 460, p: '24g', c: '54g', f: '19g', img: 'https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?w=400' },
+            { name: 'Malabar Prawns Biryani', cal: 410, p: '28g', c: '48g', f: '12g', img: 'https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?w=400' },
+            { name: 'Lucknowi Nawabi Biryani', cal: 510, p: '29g', c: '52g', f: '22g', img: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400' },
+            { name: 'Spicy Fish Biryani', cal: 380, p: '30g', c: '45g', f: '10g', img: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400' },
+            { name: 'Brown Rice Veg Biryani', cal: 290, p: '12g', c: '42g', f: '6g', img: 'https://images.unsplash.com/photo-1543353071-10c8ba85a904?w=400' }
+        ],
+        'Burgers': [
+            { name: 'Classic Beef Burger', cal: 550, p: '28g', c: '45g', f: '25g', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400' },
+            { name: 'Crispy Chicken Zinger', cal: 610, p: '24g', c: '52g', f: '32g', img: 'https://images.unsplash.com/photo-1513185158878-8d8c196b0165?w=400' },
+            { name: 'Mushroom Swiss Burger', cal: 480, p: '22g', c: '40g', f: '22g', img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400' },
+            { name: 'Double Cheese Monster', cal: 850, p: '45g', c: '50g', f: '55g', img: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400' },
+            { name: 'Vegan Quinoa Burger', cal: 320, p: '15g', c: '48g', f: '10g', img: 'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400' },
+            { name: 'Bacon Jalapeno Burger', cal: 680, p: '32g', c: '44g', f: '38g', img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400' },
+            { name: 'Hawaiian BBQ Burger', cal: 590, p: '26g', c: '58g', f: '24g', img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400' },
+            { name: 'Paneer Maharaja Burger', cal: 520, p: '22g', c: '55g', f: '22g', img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400' },
+            { name: 'Fish Fillet Burger', cal: 410, p: '20g', c: '42g', f: '18g', img: 'https://images.unsplash.com/photo-1513185158878-8d8c196b0165?w=400' },
+            { name: 'Lean Turkey Burger', cal: 350, p: '34g', c: '35g', f: '9g', img: 'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400' }
+        ],
+        'Pizzas': [
+            { name: 'Classic Beef Pizza', cal: 550, p: '28g', c: '45g', f: '25g', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400' },
+            { name: 'Crispy Chicken Zinger', cal: 610, p: '24g', c: '52g', f: '32g', img: 'https://images.unsplash.com/photo-1513185158878-8d8c196b0165?w=400' },
+            { name: 'Mushroom Swiss Pizza', cal: 480, p: '22g', c: '40g', f: '22g', img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400' },
+            { name: 'Double Cheese Monster', cal: 850, p: '45g', c: '50g', f: '55g', img: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400' },
+            { name: 'Vegan Quinoa Pizza', cal: 320, p: '15g', c: '48g', f: '10g', img: 'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400' },
+            { name: 'Bacon Jalapeno Pizza', cal: 680, p: '32g', c: '44g', f: '38g', img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400' },
+            { name: 'Hawaiian BBQ Pizza', cal: 590, p: '26g', c: '58g', f: '24g', img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400' },
+            { name: 'Paneer Maharaja Pizza', cal: 520, p: '22g', c: '55g', f: '22g', img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400' },
+            { name: 'Fish Fillet Pizza', cal: 410, p: '20g', c: '42g', f: '18g', img: 'https://images.unsplash.com/photo-1513185158878-8d8c196b0165?w=400' },
+            { name: 'Lean Turkey Pizza', cal: 350, p: '34g', c: '35g', f: '9g', img: 'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400' }
+        ]
+        // You can add Pizza and Healthy categories similarly with 10 items
+    };
+
+    function loadCategory(catName, btn) {
+        // Toggle Active Class
+        document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const grid = document.getElementById('items-grid');
+        grid.innerHTML = ''; // Clear existing
+
+        const items = foodData[catName] || [];
+        
+        items.forEach(item => {
+            grid.innerHTML += `
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="food-card">
+                        <img src="${item.img}" class="food-img" alt="${item.name}">
+                        <div class="p-3">
+                            <h6 class="fw-bold mb-1">${item.name}</h6>
+                            <div class="nutrition-grid">
+                                <div><span class="nutri-val">${item.cal}</span><span class="nutri-label">Cal</span></div>
+                                <div><span class="nutri-val">${item.p}</span><span class="nutri-label">Prot</span></div>
+                                <div><span class="nutri-val">${item.c}</span><span class="nutri-label">Carb</span></div>
+                                <div><span class="nutri-val">${item.f}</span><span class="nutri-label">Fat</span></div>
+                            </div>
+                            <button class="btn btn-outline-warning w-100 btn-sm mt-3 fw-bold">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // Initial Load
+    window.onload = () => {
+        loadCategory('Biryani', document.querySelector('.cat-pill'));
+    };
+</script>
+
+</body>
+</html>

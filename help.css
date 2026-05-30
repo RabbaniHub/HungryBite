@@ -1,0 +1,69 @@
+:root {
+    --primary: #FF6B35;
+    --secondary: #2D3436;
+}
+
+body { background-color: #fcfcfc; }
+
+/* Hero Section */
+.help-hero {
+    background: linear-gradient(135deg, #FF6B35 0%, #e85a2a 100%);
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+}
+.text-orange {
+    color: #ff7a00 !important;
+}
+
+.help-search-input {
+    height: 60px;
+    border-radius: 30px;
+    padding-left: 30px;
+    border: none;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.search-wrapper { position: relative; }
+.search-icon-help {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+/* Category Cards */
+.help-card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #f0f0f0;
+    transition: 0.3s;
+}
+
+.help-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+
+.help-icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.bg-soft-orange { background: #fff5f0; color: #FF6B35; }
+.bg-soft-blue { background: #eef2ff; color: #4f46e5; }
+.bg-soft-green { background: #f0fdf4; color: #10b981; }
+
+/* Links */
+.article-links li { margin-bottom: 12px; }
+.article-links a {
+    text-decoration: none;
+    color: #636e72;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+.article-links a:hover { color: var(--primary); padding-left: 5px; }

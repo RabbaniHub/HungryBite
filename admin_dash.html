@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HungryBite | Delivery Partner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --hb-orange: #fd8802;
+            --bg-dark: #184f6fb9;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            margin: 0;
+            display: flex;
+        }
+
+        #sidebar {
+            min-width: 260px;
+            max-width: 260px;
+            background: #0a2d41;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 30px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--hb-orange);
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .nav-links-container { flex-grow: 1; margin-top: 20px; }
+
+        .nav-link-custom {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: #fff;
+            background: linear-gradient(90deg, rgba(253, 136, 2, 0.2) 0%, transparent 100%);
+            border-left: 4px solid var(--hb-orange);
+        }
+
+        .sidebar-footer { padding: 20px; border-top: 1px solid var(--glass); }
+
+        .btn-logout {
+            width: 100%; padding: 12px;
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid #dc3545;
+            color: #ff6b6b;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+        }
+
+        #content { margin-left: 260px; width: 100%; padding: 25px; }
+
+        /* Section Visibility Toggle */
+        .content-section { display: none; }
+        .content-section.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .top-stats-bar {
+            background: var(--glass);
+            padding: 15px 25px;
+            border-radius: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; border: 1px solid var(--glass-border);
+        }
+
+        .delivery-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px; padding: 20px; margin-bottom: 20px;
+        }
+
+        .btn-action {
+            background: var(--hb-orange);
+            color: white; border: none; padding: 12px;
+            border-radius: 10px; width: 100%; font-weight: bold;
+        }
+
+        #live-clock { font-family: 'Orbitron', sans-serif; color: var(--hb-orange); font-size: 1.4rem; margin: 0; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div>
+            <div class="sidebar-header">HB<span>.</span>RIDER</div>
+            <div class="nav-links-container">
+                <a class="nav-link-custom active" onclick="showSection('task', this)"><i class="fas fa-route me-3"></i> Current Task</a>
+                <a class="nav-link-custom" onclick="showSection('earnings', this)"><i class="fas fa-wallet me-3"></i> My Earnings</a>
+                <a class="nav-link-custom" onclick="showSection('history', this)"><i class="fas fa-history me-3"></i> Trip History</a>
+                <a class="nav-link-custom" onclick="showSection('profile', this)"><i class="fas fa-user-circle me-3"></i> Profile</a>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <a href="dashboards.html" class="btn-logout"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div id="content">
+        <!-- Top Bar (Always Visible) -->
+        <div class="top-stats-bar">
+            <div>
+                <h5 class="mb-0 fw-bold">Rider ID: #HB-77</h5>
+                <small style="color: #00ff88;"><i class="fas fa-circle me-1 small"></i> Online</small>
+            </div>
+            <div class="text-end">
+                <p id="live-clock">00:00:00</p>
+                <small class="text-muted" id="live-date">Loading...</small>
+            </div>
+        </div>
+
+        <!-- Section: Current Task -->
+        <div id="task" class="content-section active">
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="delivery-card text-center">
+                        <small class="text-muted">Today's Pay</small>
+                        <h4 class="mb-0" style="color: var(--hb-orange);">₹450</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="delivery-card border-start border-4 border-warning">
+                <h5>Pick up: Guntur Spice Palace</h5>
+                <p class="small text-muted"><i class="fas fa-map-marker-alt me-2"></i> Arundelpet, 2nd Line</p>
+                <div style="height:150px; background:#102a3a; border-radius:10px; display:flex; align-items:center; justify-content:center; margin:15px 0;">
+                    <span class="text-muted">Map View Integration</span>
+                </div>
+                <button class="btn-action">Accept Task</button>
+            </div>
+        </div>
+
+        <!-- Section: My Earnings -->
+        <div id="earnings" class="content-section">
+            <h4 class="mb-4">Earnings Overview</h4>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="delivery-card">
+                        <p class="text-muted mb-1">Weekly Total</p>
+                        <h2 style="color: var(--hb-orange);">₹3,240.50</h2>
+                        <small class="text-success">+12% from last week</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="delivery-card">
+                        <p class="text-muted mb-1">Tips Collected</p>
+                        <h2>₹210</h2>
+                        <small class="text-muted">8 Customers tipped today</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Trip History -->
+        <div id="history" class="content-section">
+            <h4 class="mb-4">Recent Trips</h4>
+            <div class="delivery-card">
+                <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-2 mb-2">
+                    <span>#HB-Order-1201</span>
+                    <span class="text-success">Delivered</span>
+                </div>
+                <p class="small mb-0">From: KFC Guntur</p>
+                <p class="small text-muted">Earned: ₹35.00</p>
+            </div>
+            <div class="delivery-card">
+                <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-2 mb-2">
+                    <span>#HB-Order-1198</span>
+                    <span class="text-success">Delivered</span>
+                </div>
+                <p class="small mb-0">From: Pizza Hut</p>
+                <p class="small text-muted">Earned: ₹42.00</p>
+            </div>
+        </div>
+
+        <!-- Section: Profile -->
+        <div id="profile" class="content-section">
+            <h4 class="mb-4">Partner Profile</h4>
+            <div class="delivery-card text-center">
+                <div class="mb-3">
+                    <i class="fas fa-user-circle fa-5x text-muted"></i>
+                </div>
+                <h5>Siva Kumar</h5>
+                <p class="text-muted">Partner since 2024</p>
+                <hr class="bg-secondary">
+                <div class="text-start">
+                    <p><strong>Vehicle:</strong> Honda Shine (AP-07-XX)</p>
+                    <p><strong>Phone:</strong> +91 98765 43210</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Switch between sections
+        function showSection(sectionId, element) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update Sidebar Active Link
+            document.querySelectorAll('.nav-link-custom').forEach(link => {
+                link.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').innerText = now.toLocaleTimeString('en-US', { hour12: false });
+            document.getElementById('live-date').innerText = now.toLocaleDateString('en-US', { 
+                weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' 
+            });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

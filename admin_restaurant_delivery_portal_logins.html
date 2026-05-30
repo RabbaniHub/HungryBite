@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HungryBite | Secure Portal Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #dedcda; color: rgb(244, 243, 242); display: flex; align-items: center; min-height: 100vh; font-family: sans-serif;}
+        .login-box {
+            max-width: 400px; margin: auto; padding: 40px;
+            background: rgba(231, 229, 224, 0.942); border: 1px solid rgba(215, 211, 211, 0.1);
+            border-radius: 20px; backdrop-filter: blur(10px);
+        }
+        .role-badge { color: #FF6B35; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+        .form-control { background: rgba(255,255,255,0.1); border: none; color: white; padding: 12px; margin-bottom: 20px;}
+        .form-control:focus { background: rgba(255,255,255,0.15); color: white; box-shadow: none; border: 1px solid #FF6B35;}
+        .btn-login { background: #FF6B35; border: none; width: 100%; padding: 12px; font-weight: bold; color: white; border-radius: 5px;}
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <p class="role-badge" id="roleText">Access Portal</p>
+        <h2 class="mb-4">Secure Login</h2>
+        <form onsubmit="handleAuth(event)">
+            <input type="text" class="form-control" placeholder="Employee ID / Email" required>
+            <input type="password" class="form-control" placeholder="Password" required>
+            <button type="submit" class="btn-login">Unlock Dashboard</button>
+        </form>
+    </div>
+
+    <script>
+        const role = localStorage.getItem('userRole') || 'User';
+        document.getElementById('roleText').innerText = role + " Access";
+
+        function handleAuth(e) {
+            e.preventDefault();
+            // In Django, this would be your form submission. 
+            // Here we redirect based on the saved role.
+            if(role === 'admin') window.location.href = 'admin_dash.html';
+            else if(role === 'restaurant') window.location.href = 'restaurant_dash.html';
+            else window.location.href = 'delivery_partner_dash.html';
+        }
+    </script>
+</body>
+</html>
